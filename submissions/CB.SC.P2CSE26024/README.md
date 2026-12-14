@@ -1,7 +1,7 @@
 ## Week 3 Laboratory Submission
 
 **Student Name:** Priyadharsinee N S  
-**University Roll Number:** CB.SC.P2CSE26024  
+**Roll Number:** CB.SC.P2CSE26024  
 **Laboratory:** Lab 03 – Beyond the Perceptron: Learning, Decision Boundaries and Framework Comparison
 
 ### Submission Checklist
