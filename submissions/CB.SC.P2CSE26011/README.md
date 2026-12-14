@@ -45,7 +45,6 @@ The multiclass models reached 0.90 accuracy.
 Limitations: the data is synthetic, the test sets are small and only one data seed was used, so these results may not generalise.
 
 ### Framework Comparison
-### Framework Comparison
 
 **Results**
 - With matched settings, all three frameworks gave the same weights and bias on the binary experiments shown.
@@ -109,6 +108,33 @@ Limitations: the data is synthetic, the test sets are small and only one data se
 - XOR extension: adding the feature x1·x2 made XOR linearly separable.
 - Task 5: multiclass One-vs-Rest in all three frameworks, with 0.90 accuracy.
 - Task 6: reproducibility check and framework comparison, with identical results on rerun.
+
+### XOR Investigation
+
+**Result**
+- The single-layer Perceptron fails on XOR.
+
+**Observations**
+- All three frameworks reached only 50% accuracy.
+- With the default settings, all four points were predicted as class 0.
+- Learning rates of 0.01, 0.1 and 1.0, with 10 or 100 epochs, gave the same accuracy.
+- With zero initialisation, the weights and bias returned to zero after each pass, so training kept repeating.
+
+**Mathematical reasoning**
+- The model predicts 1 when w1·x1 + w2·x2 + b > 0, and 0 otherwise.
+- (0,0) → 0 requires b ≤ 0.
+- (0,1) → 1 requires w2 + b > 0.
+- (1,0) → 1 requires w1 + b > 0.
+- (1,1) → 0 requires w1 + w2 + b ≤ 0.
+- Adding the two class 1 conditions gives w1 + w2 + 2b > 0.
+- Adding the two class 0 conditions gives w1 + w2 + 2b ≤ 0.
+- Both cannot be true, so no single straight line can classify all four points.
+- More training cannot fix this.
+
+**Extension**
+- Adding the feature x1·x2 made the data linearly separable.
+- All three frameworks then reached 100% accuracy and converged in 12 passes.
+- A multilayer network can learn such features using hidden units with non-linear activations.
 
 ### Responsible Use of AI Coding Assistants
  It simplified the concepts and helps to understand the why some operations cannot be implemented in single perceptron and the difference of building perceptron in different frameworks.
